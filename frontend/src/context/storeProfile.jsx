@@ -2,6 +2,8 @@ import { create } from 'zustand'
 
 import axios from "axios"
 
+import {toast} from "react-toastify"
+
 const getAuthHeaders= ()=>{
     const storedUser = JSON.parse(localStorage.getItem("auth-token"))
     return{
@@ -25,6 +27,16 @@ const storeProfile  = create(
                         set({user: respuesta.data})
                     }catch(error){
                         console.log(error)
+                    }
+                },
+                updateProfile:async(url,data)=>{
+                    try{
+                        const respuesta=await axios.put(url,data, getAuthHeaders())
+                        set({user: respuesta.data})
+                        toast.success("Perfil actualizado correctamente")
+                    }catch(error){
+                        console.log(error)
+                        toast.error(error.response?.data?.msg)
                     }
                 }
 
