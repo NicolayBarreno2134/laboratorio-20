@@ -15,6 +15,7 @@ import storeAuth from "../context/storeAuth";
 
 const Login = () => {
     const [showPassword, setShowPassword] = useState(false)
+    const [tipoUsuario, setTipoUsuario] = useState("veterinario")
 
     const navigate = useNavigate()
     const { register, handleSubmit, formState: { errors } } = useForm()
@@ -24,8 +25,13 @@ const Login = () => {
 
 
     const loginUser  = async (dataForm) => {
-        const url = `${import.meta.env.VITE_BACKEND_URL}/veterinario/login`
-        const response = await fetchDataBackend(url, dataForm, "POST")
+        const esPaciente = tipoUsuario === "paciente"
+        const url = `${import.meta.env.VITE_BACKEND_URL}/${esPaciente ? "paciente/login" : "veterinario/login"}`
+        const datos = esPaciente
+            ? { emailPropietario: dataForm.email, password: dataForm.password }
+            : dataForm
+        const response = await fetchDataBackend(url, datos, "POST")
+        if (!response?.token) return
         setToken(response.token)
         setRol(response.rol)
         console.log(response)
@@ -54,6 +60,22 @@ const Login = () => {
                 
                     <p className="text-gray-400 text-center my-4">Por favor ingresa tus datos</p>
 
+                    <div className="mb-5 flex rounded-lg border border-gray-300 p-1">
+                        <button
+                            type="button"
+                            onClick={() => setTipoUsuario("veterinario")}
+                            className={`w-1/2 rounded-md py-2 text-sm ${tipoUsuario === "veterinario" ? "bg-gray-700 text-white" : "text-gray-500"}`}
+                        >
+                            Veterinario
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setTipoUsuario("paciente")}
+                            className={`w-1/2 rounded-md py-2 text-sm ${tipoUsuario === "paciente" ? "bg-gray-700 text-white" : "text-gray-500"}`}
+                        >
+                            Paciente
+                        </button>
+                    </div>
 
                     {/* Formulario */}
                     <form onSubmit={handleSubmit(loginUser)}>

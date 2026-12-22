@@ -1,0 +1,46 @@
+import sendMail from "../config/nodemailer.js"
+
+
+const sendMailToOwner = (userMail, password) => {
+
+    return sendMail(
+        userMail,
+        "Bienvenido - Propietario de la mascota",
+        `
+            <h1>SMARTVET</h1>
+            <p>Bienvenido a SMARTVET. Estas son tus credenciales de acceso:</p>
+            <p><strong>Correo:</strong> ${userMail}</p>
+            <p><strong>Contraseña:</strong> ${password}</p>
+            <a href="${process.env.URL_FRONTEND}login">Iniciar sesión</a>
+            <hr>
+            <footer>El equipo de SMARTVET te da la más cordial bienvenida.</footer>
+        `
+    )
+}
+
+
+
+
+const sendMailToRecoveryPassword = (userMail, token) => {
+
+    return sendMail(
+        userMail,
+        "Recupera tu contraseña",
+        `
+            <h1>SMARTVET - 🐶 😺</h1>
+            <p>Has solicitado restablecer tu contraseña.</p>
+            <a href="${process.env.URL_FRONTEND}reset/${token}">
+            Clic para restablecer tu contraseña
+            </a>
+            <hr>
+            <footer>El equipo de SMARTVET te da la más cordial bienvenida.</footer>
+        `
+        )
+}
+
+
+
+export {
+    sendMailToOwner,
+    sendMailToRecoveryPassword
+}

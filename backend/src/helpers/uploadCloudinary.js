@@ -1,5 +1,5 @@
 import { v2 as cloudinary } from "cloudinary";
-import fs from "fs";
+import fs from "fs/promises";
 
 const subirImagenCloudinary = async (filePath, folder = "Pacientes") => {
     try {
@@ -11,8 +11,7 @@ const subirImagenCloudinary = async (filePath, folder = "Pacientes") => {
 
         console.log(secure_url);
 
-        // Eliminar archivo local después de subirlo
-        // await fs.promises.unlink(filePath);
+        await fs.unlink(filePath);
 
         return { secure_url, public_id };
 

@@ -15,18 +15,14 @@ const transporter = nodemailer.createTransport({
 
 
 const sendMail = async (to, subject, html) => {
-    try {
-        const info = await transporter.sendMail({
-            from: '"SMARTVET" <admin@vet.com>',
-            to,
-            subject,
-            html,
-        })
-        console.log("✅ Email enviado:", info.messageId)
-
-    } catch (error) {
-        console.error("❌ Error enviando email:", error.message)
-    }
+    const info = await transporter.sendMail({
+        from: `"SMARTVET" <${process.env.USER_MAILTRAP}>`,
+        to,
+        subject,
+        html,
+    })
+    console.log("✅ Email enviado:", info.messageId)
+    return info
 }
 
 export default sendMail
